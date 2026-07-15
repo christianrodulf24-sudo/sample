@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LessonHub • Learn & Review</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <span class="eyebrow">Grade 12 &middot; Study Reviewer</span>
+        <h1>LessonHub</h1>
+        <p>Learn lessons from minor subjects, test yourself, and review what you learned.</p>
+    </header>
+
+    <main>
+        <!-- Progress Tracker -->
+        <section class="progress-section">
+            <h2>📊 Your Progress</h2>
+            <div class="progress-bar-outer">
+                <div id="progressBarInner" class="progress-bar-inner"></div>
+            </div>
+            <p id="progressText">0 of 0 lessons completed</p>
+        </section>
+
+        <!-- Available Lessons -->
+        <section class="lessons-section">
+            <h2>📖 Available Lessons</h2>
+
+            <div class="lessons-toolbar">
+                <input type="text" id="searchInput" placeholder="🔍 Search lessons...">
+                <select id="subjectFilter">
+                    <option value="">All Subjects</option>
+                </select>
+            </div>
+
+            <div id="lessonsContainer" class="lessons-grid"></div>
+            <p id="noResults" class="no-results" style="display:none;">No lessons match your search.</p>
+        </section>
+
+        <!-- Review Form -->
+        <section class="review-form">
+            <h2>✍️ Review a Lesson You Learned</h2>
+            <form id="reviewForm">
+                <input type="text" id="reviewer" placeholder="Your Name" required>
+                <select id="lessonSelect" required>
+                    <option value="">Select Lesson</option>
+                </select>
+                <select id="rating" required>
+                    <option value="">Rate this lesson (1-5)</option>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Very Good</option>
+                    <option value="3">3 - Good</option>
+                    <option value="2">2 - Fair</option>
+                    <option value="1">1 - Needs Improvement</option>
+                </select>
+                <textarea id="comment" placeholder="What did you learn? What can be improved?" rows="5" required></textarea>
+                <button type="submit">Submit Review</button>
+            </form>
+        </section>
+
+        <!-- All Reviews -->
+        <section class="reviews-list">
+            <h2>📋 All Student Reviews</h2>
+
+            <div class="reviews-toolbar">
+                <select id="reviewLessonFilter">
+                    <option value="">All Lessons</option>
+                </select>
+                <select id="reviewSort">
+                    <option value="newest">Newest First</option>
+                    <option value="highest">Highest Rated</option>
+                    <option value="lowest">Lowest Rated</option>
+                </select>
+            </div>
+
+            <div id="reviewsContainer"></div>
+            <p id="noReviews" class="no-results" style="display:none;">No reviews yet — be the first!</p>
+        </section>
+    </main>
+
+    <!-- Lesson Content Modal -->
+    <div id="lessonModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <div id="modalContent"></div>
+            <div class="modal-actions">
+                <button id="markCompleteBtn">✅ Mark as Complete</button>
+                <button id="startQuizBtn">📝 Take Self-Test</button>
+                <button id="closeModalBtn">Close Lesson</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Modal -->
+    <div id="quizModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="quizClose">&times;</span>
+            <h2 id="quizTitle"></h2>
+            <div id="quizBody"></div>
+            <div id="quizResult" class="quiz-result" style="display:none;"></div>
+            <div class="modal-actions">
+                <button id="submitQuizBtn">Submit Answers</button>
+                <button id="closeQuizBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
